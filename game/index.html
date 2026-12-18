@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gilded Reef — Duel of Tides</title>
+<meta name="description" content="Gilded Reef: a complete original card duel. Commit cards, ride the trump current, chain combos and out-read Captain Mirelle.">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<canvas id="sea" aria-hidden="true"></canvas>
+<div id="vignette" aria-hidden="true"></div>
+
+<main id="app">
+  <!-- Opponent bar: portrait, life, intent -->
+  <header id="foe-bar" class="duelist-bar">
+    <div class="portrait foe-portrait" aria-hidden="true"><span class="portrait-glyph">⚓</span></div>
+    <div class="duelist-meta">
+      <div class="duelist-name">Captain Mirelle <span id="foe-intent" class="intent-chip"></span></div>
+      <div class="life-track"><div id="foe-life-fill" class="life-fill foe-fill"></div>
+        <span id="foe-life-text" class="life-text"></span></div>
+    </div>
+    <div id="foe-hand" class="hand foe-hand" aria-label="Opponent hand"></div>
+    <div class="deck-stack" aria-hidden="true"><div class="deck-card"></div><span id="deck-count"></span></div>
+  </header>
+
+  <!-- The reef table: committed cards clash in the middle -->
+  <section id="table" aria-label="Reef table">
+    <div id="table-ring" aria-hidden="true"></div>
+    <div class="commit-zone foe-zone">
+      <div class="zone-label">Mirelle commits</div>
+      <div id="foe-committed" class="committed-row"></div>
+      <div id="foe-strength" class="strength-badge"></div>
+    </div>
+    <div id="clash-banner" role="status"></div>
+    <div class="commit-zone player-zone">
+      <div id="player-strength" class="strength-badge"></div>
+      <div id="player-committed" class="committed-row"></div>
+      <div class="zone-label">Your commitment</div>
+    </div>
+    <aside id="side-panel">
+      <div id="round-badge"></div>
+      <div id="trump-badge"></div>
+      <div id="score-badge"></div>
+      <div id="log" aria-label="Duel log"></div>
+    </aside>
+  </section>
+
+  <!-- Player bar: life, energy, actions -->
+  <footer id="player-bar" class="duelist-bar">
+    <div class="portrait player-portrait" aria-hidden="true"><span class="portrait-glyph">✦</span></div>
+    <div class="duelist-meta">
+      <div class="duelist-name">You <span id="player-streak" class="intent-chip streak-chip"></span></div>
+      <div class="life-track"><div id="player-life-fill" class="life-fill player-fill"></div>
+        <span id="player-life-text" class="life-text"></span></div>
+      <div id="energy-pips" aria-label="Energy"></div>
+    </div>
+    <div id="controls">
+      <button id="btn-clash" class="btn btn-primary">Clash! <kbd>Space</kbd></button>
+      <button id="btn-swap" class="btn">Swap a card <kbd>S</kbd></button>
+      <button id="btn-help" class="btn">How to play <kbd>H</kbd></button>
+      <button id="btn-sound" class="btn">Sound: on <kbd>M</kbd></button>
+      <button id="btn-restart" class="btn">Restart <kbd>R</kbd></button>
+    </div>
+  </footer>
+
+  <section id="player-hand-wrap">
+    <div id="hand-hint"></div>
+    <div id="player-hand" class="hand player-hand" aria-label="Your hand"></div>
+  </section>
+</main>
+
+<!-- Title screen -->
+<div id="title-screen" class="overlay">
+  <div class="title-card">
+    <div class="title-suits" aria-hidden="true"></div>
+    <h1>Gilded Reef</h1>
+    <p class="subtitle">— Duel of Tides —</p>
+    <p class="title-blurb">Commit cards to each clash. Ride the trump current,
+      chain pairs, flushes and runs, and read Captain Mirelle's intent
+      before she reads yours. First to sink the other from 30 life wins.</p>
+    <div class="difficulty-row" role="group" aria-label="Difficulty">
+      <button class="btn difficulty" data-difficulty="calm">Calm</button>
+      <button class="btn difficulty selected" data-difficulty="storm">Storm</button>
+      <button class="btn difficulty" data-difficulty="tempest">Tempest</button>
+    </div>
+    <p id="difficulty-blurb"></p>
+    <button id="btn-start" class="btn btn-primary btn-big">Set sail — start duel</button>
+    <p class="keys-line">Click cards or press <kbd>1</kbd>–<kbd>7</kbd> · <kbd>Space</kbd> clash ·
+      <kbd>S</kbd> swap · <kbd>H</kbd> help · <kbd>M</kbd> sound · <kbd>R</kbd> restart</p>
+  </div>
+</div>
+
+<!-- Help overlay -->
+<div id="help-screen" class="overlay hidden">
+  <div class="title-card help-card">
+    <h2>How to play</h2>
+    <div id="help-body"></div>
+    <button id="btn-help-close" class="btn btn-primary btn-big">Back to the duel</button>
+  </div>
+</div>
+
+<!-- Win / loss screen -->
+<div id="end-screen" class="overlay hidden">
+  <div class="title-card end-card">
+    <div id="end-glyph" aria-hidden="true"></div>
+    <h2 id="end-title"></h2>
+    <p id="end-blurb"></p>
+    <div id="end-stats"></div>
+    <button id="btn-again" class="btn btn-primary btn-big">Duel again</button>
+    <button id="btn-to-title" class="btn btn-big">Title screen</button>
+  </div>
+</div>
+
+<p id="status" role="status" aria-live="polite"></p>
+
+<script src="./js/cards.js"></script>
+<script src="./js/engine.js"></script>
+<script src="./js/opponent.js"></script>
+<script src="./js/audio.js"></script>
+<script src="./js/render.js"></script>
+<script src="./js/main.js"></script>
+</body>
+</html>
